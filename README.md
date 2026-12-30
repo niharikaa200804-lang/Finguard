@@ -1,6 +1,7 @@
+
 # FinGuard – Personal Expense Tracker
 
-FinGuard is a personal expense tracking application developed using the C programming language. It helps users record expenses, manage budgets, search transactions, and view monthly spending reports.
+FinGuard is a C-based personal expense tracking application developed as a B.Tech Information Technology mini project. It helps users record expenses, manage budgets, search transactions, and generate monthly financial reports.
 
 ## Features
 
@@ -9,8 +10,8 @@ FinGuard is a personal expense tracking application developed using the C progra
 - Search expenses
 - Generate monthly reports
 - Browser-based dashboard
-- Store expense and budget data in text files
 - Command-line interface
+- Store expense and budget data in text files
 
 ## Technologies Used
 
@@ -24,13 +25,10 @@ FinGuard is a personal expense tracking application developed using the C progra
 
 ```text
 FinGuard/
-│
 ├── web/
 │   └── index.html
 ├── main.c
 ├── server.c
-├── expenses.txt
-├── budget.txt
 ├── config.yaml
 ├── .gitignore
 └── README.md
@@ -72,8 +70,10 @@ http://127.0.0.1:8080
 
 ## Data Storage
 
-- `expenses.txt` stores expense records.
+- `expenses.txt` stores expense records locally.
 - `budget.txt` stores the web dashboard's budget value.
+
+These local data files are excluded from GitHub to protect personal information.
 
 ## Developer
 

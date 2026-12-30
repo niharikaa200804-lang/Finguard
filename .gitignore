@@ -1,19 +1,38 @@
 
-# Compiled executable files
+# FinGuard - Local files and private data
 *.exe
+*.obj
+*.o
+*.dll
+*.pdb
+*.ilk
+*.map
+*.exp
+
+# Local expense and budget data
+expenses.txt
+budget.txt
+expenses - Copy.txt
 
 # Temporary test files
 server_test.exe
 
-# Backup expense file
-expenses - Copy.txt
-
 # Editor settings
 .vscode/
 
-# Python cache (if any)
+# Python cache
 __pycache__/
 *.pyc
-# Local user data
-expenses.txt
-budget.txt
+
+# Build files
+*.d
+*.gch
+*.pch
+*.lib
+*.a
+*.so
+*.dylib
+*.out
+*.app
+*.hex
+*.dSYM/
