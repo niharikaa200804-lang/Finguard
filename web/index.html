@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinGuard | Personal Finance</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: Arial, sans-serif;
+  background: #f3f6fa; color: #172033;
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
+.welcome {
+  min-height: 100vh; display: flex; align-items: center;
+  justify-content: center; padding: 24px;
+  background: linear-gradient(135deg,#101a35,#153f52);
+  color: white; text-align: center;
+}
+.hero { max-width: 650px; }
+.logo { font-size: 25px; font-weight: bold; color: #45d6a0; }
+.hero h1 { font-size: clamp(42px,8vw,72px); margin: 22px 0; }
+.hero p { color: #d2deeb; line-height: 1.8; }
+button {
+  border: 0; border-radius: 9px; padding: 13px 20px;
+  background: #16a879; color: white; font-weight: bold;
+}
+button:hover { opacity: .88; }
+.panel {
+  width: min(420px,100%); margin: 40px auto; padding: 28px;
+  background: white; border-radius: 16px;
+  box-shadow: 0 8px 35px #18274412;
+}
+.panel h2 { margin-top: 0; }
+label { display: block; margin: 16px 0 7px; font-size: 14px; }
+input {
+  width: 100%; padding: 12px; border: 1px solid #d5dce6;
+  border-radius: 8px; background: white;
+}
+.full { width: 100%; margin-top: 20px; }
+.muted { color: #718096; font-size: 13px; line-height: 1.6; }
+.app { min-height: 100vh; display: flex; }
+.sidebar {
+  width: 230px; background: #101a35; color: white;
+  padding: 25px 15px; flex-shrink: 0;
+}
+.sidebar .logo { padding: 5px 12px 30px; display: block; }
+.nav {
+  display: block; width: 100%; text-align: left;
+  background: transparent; color: #d4deeb; margin: 5px 0;
+  font-weight: normal;
+}
+.nav.active, .nav:hover { background: #253452; color: #5de0b0; }
+.main { flex: 1; padding: 30px; min-width: 0; }
+.top { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+.top h1 { margin: 0 0 8px; }
+.cards {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px; margin: 25px 0;
+}
+.card {
+  background: white; border-radius: 13px; padding: 20px;
+  box-shadow: 0 3px 15px #18274408;
+}
+.card small { color: #718096; }
+.amount { font-size: 26px; font-weight: bold; margin-top: 12px; }
+.content { background: white; padding: 22px; border-radius: 13px; }
+.content h2 { margin-top: 0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid #edf0f5; }
+th { color: #718096; font-size: 13px; }
+.notice { background: #e5f7ef; padding: 12px; border-radius: 8px; }
+@media(max-width:700px) {
+  .app { display: block; }
+  .sidebar { width: 100%; padding: 15px; }
+  .sidebar .logo { padding-bottom: 12px; }
+  .nav { width: auto; display: inline-block; }
+  .main { padding: 18px; }
+  .cards { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<section class="welcome" id="welcome">
+  <div class="hero">
+    <div class="logo">◈ FinGuard</div>
+    <h1>Your Money.<br>Your Control.</h1>
+    <p>A smarter way to manage expenses, monitor your budget,
+       and understand your spending — all in one place.</p>
+    <button onclick="showPage('register')">Get Started →</button>
+    <p class="muted">PERSONAL FINANCE MANAGEMENT</p>
+  </div>
+</section>
+
+<section id="register" class="hidden">
+  <form class="panel" id="registerForm">
+    <div class="logo">◈ FinGuard</div>
+    <h2>Welcome aboard!</h2>
+    <p class="muted">Create your admin profile to open your dashboard.</p>
+    <label for="adminName">Admin name</label>
+    <input id="adminName" required maxlength="60" placeholder="Enter your name">
+    <label for="adminEmail">Email address</label>
+    <input id="adminEmail" type="email" required placeholder="you@example.com">
+    <label for="adminPassword">Create password</label>
+    <input id="adminPassword" type="password" required minlength="8"
+      autocomplete="new-password" placeholder="At least 8 characters">
+    <button class="full" type="submit">Open Dashboard →</button>
+    <p class="muted">Demo registration only. This page does not yet provide
+       secure account storage or real authentication.</p>
+  </form>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="app">
+    <aside class="sidebar">
+      <span class="logo">◈ FinGuard</span>
+      <button class="nav active" data-view="overview">▦ &nbsp; Dashboard</button>
+      <button class="nav" data-view="add">＋ &nbsp; Add Expense</button>
+      <button class="nav" data-view="expenses">▤ &nbsp; View Expenses</button>
+      <button class="nav" data-view="budget">◉ &nbsp; Set Budget</button>
+      <button class="nav" data-view="check">✓ &nbsp; Check Budget</button>
+      <button class="nav" data-view="search">⌕ &nbsp; Search Expense</button>
+      <button class="nav" data-view="report">▥ &nbsp; Monthly Report</button>
+      <button class="nav" id="logout">↪ &nbsp; Log Out</button>
+    </aside>
+    <main class="main">
+      <div class="top">
+        <div>
+          <h1 id="greeting">Dashboard</h1>
+          <p class="muted">Your personal finance overview</p>
+        </div>
+        <p id="profile" class="muted"></p>
+      </div>
+      <div id="cards" class="cards"></div>
+      <div id="content" class="content"></div>
+      <p class="muted">FinGuard • Personal Expense Tracker</p>
+    </main>
+  </div>
+</section>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let admin = {};
+let expenses = [];
+let budget = 0;
+
+function showPage(page) {
+  ['welcome', 'register', 'dashboard'].forEach(id =>
+    $(id).classList.toggle('hidden', id !== page)
+  );
+}
+
+$('registerForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  admin.name = $('adminName').value.trim();
+  admin.email = $('adminEmail').value.trim();
+
+  if (!admin.name || !admin.email) return;
+
+  $('greeting').textContent = 'Welcome, ' + admin.name + '!';
+  $('profile').textContent = admin.email;
+
+  try {
+    await loadData();
+    showPage('dashboard');
+    render('overview');
+  } catch (error) {
+    alert('Could not load FinGuard data. Check that the C server is running.');
+  }
+});
+
+document.querySelectorAll('.nav[data-view]').forEach(button => {
+  button.addEventListener('click', () => render(button.dataset.view));
+});
+
+$('logout').addEventListener('click', () => showPage('welcome'));
+
+function money(value) {
+  return '₹' + Number(value).toLocaleString('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function normalizeDate(value) {
+  value = (value || '').trim();
+
+  // Convert DD/MM/YYYY to YYYY-MM-DD.
+  const dmy = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (dmy) return `${dmy[3]}-${dmy[2]}-${dmy[1]}`;
+
+  // Accept YYYY-MM-DD.
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+
+  return '';
+}
+
+function parseExpenses(text) {
+  const result = [];
+
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+
+    let amount, category, date, note;
+
+    // Current pipe-delimited format:
+    // amount|category|date|note
+    if (line.includes('|')) {
+      const parts = line.split('|');
+      if (parts.length < 4) continue;
+
+      amount = Number(parts[0]);
+      category = parts[1].trim();
+      date = normalizeDate(parts[2]);
+      note = parts.slice(3).join('|').trim();
+    } else {
+      // Older format with a date:
+      // amount category DD/MM/YYYY note
+      const dated = line.match(
+        /^(\d+(?:\.\d+)?)\s+(\S+)\s+(\d{2}\/\d{2}\/\d{4}|\d{4}-\d{2}-\d{2})(?:\s+(.*))?$/
+      );
+
+      if (dated) {
+        amount = Number(dated[1]);
+        category = dated[2].trim();
+        date = normalizeDate(dated[3]);
+        note = (dated[4] || '').trim();
+      } else {
+        // Older records without a date:
+        // amount category note
+        const old = line.match(/^(\d+(?:\.\d+)?)\s+(\S+)(?:\s+(.*))?$/);
+        if (!old) continue;
+
+        amount = Number(old[1]);
+        category = old[2].trim();
+        date = '';
+        note = (old[3] || '').trim();
+      }
+    }
+
+    if (!Number.isFinite(amount) || amount < 0 ||
+        !category || category.length > 29 || note.length > 99) {
+      continue;
+    }
+
+    result.push({ amount, category, date, note });
+  }
+
+  return result;
+}
+
+async function loadData() {
+  const [expenseResponse, budgetResponse] = await Promise.all([
+    fetch('/api/expenses'),
+    fetch('/api/budget')
+  ]);
+
+  if (!expenseResponse.ok || !budgetResponse.ok) {
+    throw new Error('Could not load saved data.');
+  }
+
+  const expenseText = await expenseResponse.text();
+  const budgetText = await budgetResponse.text();
+
+  expenses = parseExpenses(expenseText);
+  budget = Number(budgetText);
+
+  if (!Number.isFinite(budget)) budget = 0;
+}
+
+function currentMonthExpenses() {
+  const now = new Date();
+
+  return expenses.filter(e => {
+    if (!e.date) return false;
+
+    const d = new Date(e.date + 'T12:00:00');
+
+    return !Number.isNaN(d.getTime()) &&
+      d.getMonth() === now.getMonth() &&
+      d.getFullYear() === now.getFullYear();
+  });
+}
+
+async function saveExpense(expense) {
+  const response = await fetch('/api/expenses', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    body: new URLSearchParams({
+      amount: String(expense.amount),
+      category: expense.category,
+      date: expense.date,
+      note: expense.note
+    })
+  });
+
+  const message = await response.text();
+
+  if (!response.ok) {
+    throw new Error(message || 'Could not save expense.');
+  }
+
+  await loadData();
+}
+
+async function saveBudget(value) {
+  const response = await fetch('/api/budget', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    body: new URLSearchParams({ amount: String(value) })
+  });
+
+  const message = await response.text();
+
+  if (!response.ok) {
+    throw new Error(message || 'Could not save budget.');
+  }
+
+  await loadData();
+}
+
+function render(view) {
+  document.querySelectorAll('.nav[data-view]').forEach(button =>
+    button.classList.toggle('active', button.dataset.view === view)
+  );
+
+  const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+  const monthExpenses = currentMonthExpenses();
+  const monthTotal = monthExpenses.reduce((sum, e) => sum + e.amount, 0);
+
+  $('cards').innerHTML = `
+    <div class="card"><small>Total Expenses</small>
+      <div class="amount">${money(total)}</div></div>
+    <div class="card"><small>Monthly Expenses</small>
+      <div class="amount">${money(monthTotal)}</div></div>
+    <div class="card"><small>Budget Remaining</small>
+      <div class="amount">${money(budget - monthTotal)}</div></div>`;
+
+  const content = $('content');
+
+  if (view === 'overview') {
+    content.innerHTML = `<h2>Overview</h2>
+      <p>Welcome to your financial dashboard.</p>
+      <p class="notice">Start by setting a monthly budget or adding your first expense.</p>
+      <button id="quickAdd">＋ Add Expense</button>`;
+    $('quickAdd').onclick = () => render('add');
+
+  } else if (view === 'add') {
+    content.innerHTML = `<h2>Add Expense</h2>
+      <form id="expenseForm">
+        <div class="row">
+          <div><label>Amount (₹)</label>
+            <input id="amount" type="number" min="0.01" step="0.01" required></div>
+          <div><label>Category</label>
+            <input id="category" required maxlength="29" placeholder="Food, Travel..."></div>
+          <div><label>Date</label>
+            <input id="date" type="date" required value="${new Date().toLocaleDateString('en-CA')}"></div>
+          <div><label>Note</label>
+            <input id="note" maxlength="99" placeholder="Optional details"></div>
+        </div>
+        <button class="full" type="submit">Save Expense</button>
+      </form>`;
+
+    $('expenseForm').onsubmit = async event => {
+      event.preventDefault();
+
+      const expense = {
+        amount: Number($('amount').value),
+        category: $('category').value.trim(),
+        date: $('date').value,
+        note: $('note').value.trim()
+      };
+
+      if (!Number.isFinite(expense.amount) || expense.amount <= 0 ||
+          !expense.category || expense.category.length > 29 ||
+          expense.note.length > 99 || !expense.date) {
+        alert('Please enter valid expense details.');
+        return;
+      }
+
+      try {
+        await saveExpense(expense);
+        render('expenses');
+        alert('Expense saved successfully!');
+      } catch (error) {
+        alert('Could not save expense: ' + error.message);
+      }
+    };
+
+  } else if (view === 'expenses') {
+    content.innerHTML = `<h2>All Expenses</h2>${table(expenses)}`;
+
+  } else if (view === 'budget') {
+    content.innerHTML = `<h2>Set Monthly Budget</h2>
+      <form id="budgetForm">
+        <label>Budget amount (₹)</label>
+        <input id="budgetAmount" type="number" min="0" step="0.01"
+          required value="${budget}">
+        <button class="full" type="submit">Save Budget</button>
+      </form>`;
+
+    $('budgetForm').onsubmit = async event => {
+      event.preventDefault();
+
+      const value = Number($('budgetAmount').value);
+
+      if (!Number.isFinite(value) || value < 0) {
+        alert('Enter a valid budget amount.');
+        return;
+      }
+
+      try {
+        await saveBudget(value);
+        render('budget');
+        alert('Monthly budget saved successfully!');
+      } catch (error) {
+        alert('Could not save budget: ' + error.message);
+      }
+    };
+
+  } else if (view === 'check') {
+    const remaining = budget - monthTotal;
+
+    content.innerHTML = `<h2>Budget Status</h2>
+      <p>Monthly budget: <b>${money(budget)}</b></p>
+      <p>Spent this month: <b>${money(monthTotal)}</b></p>
+      <p class="notice">${budget <= 0 ? 'Please set a budget first.' :
+        remaining < 0 ? 'Budget exceeded by ' + money(-remaining) :
+        'You have ' + money(remaining) + ' remaining.'}</p>`;
+
+  } else if (view === 'search') {
+    content.innerHTML = `<h2>Search Expenses</h2>
+      <label>Search by category or note</label>
+      <input id="query" placeholder="Type to search...">
+      <div id="results">${table(expenses)}</div>`;
+
+    $('query').oninput = () => {
+      const q = $('query').value.toLowerCase();
+
+      $('results').innerHTML = table(expenses.filter(e =>
+        e.category.toLowerCase().includes(q) ||
+        e.note.toLowerCase().includes(q)
+      ));
+    };
+
+  } else if (view === 'report') {
+    content.innerHTML = `<h2>Monthly Report</h2>
+      <p>This month's total: <b>${money(monthTotal)}</b></p>
+      <p>Number of expenses: <b>${monthExpenses.length}</b></p>
+      ${table(monthExpenses)}`;
+  }
+}
+
+function table(items) {
+  if (!items.length) {
+    return '<p class="muted">No expenses to display yet.</p>';
+  }
+
+  return `<div style="overflow-x:auto"><table>
+    <thead><tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th></tr></thead>
+    <tbody>${items.map(e => `<tr>
+      <td>${escapeText(e.date || 'Date unavailable')}</td>
+      <td>${escapeText(e.category)}</td>
+      <td>${escapeText(e.note)}</td>
+      <td>${money(e.amount)}</td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+
+function escapeText(value) {
+  return String(value).replace(/[&<>"']/g, ch =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])
+  );
+}
+
+showPage('welcome');
+
+</script>
+</body>
+</html>

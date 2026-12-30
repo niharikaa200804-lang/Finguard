@@ -1,0 +1,19 @@
+
+# Compiled executable files
+*.exe
+
+# Temporary test files
+server_test.exe
+
+# Backup expense file
+expenses - Copy.txt
+
+# Editor settings
+.vscode/
+
+# Python cache (if any)
+__pycache__/
+*.pyc
+# Local user data
+expenses.txt
+budget.txt
